@@ -50,7 +50,7 @@ function createUnityInstance(canvas, config, onProgress = () => { }) {
       preserveDrawingBuffer: false,
       powerPreference: 2,
     },
-    wasmFileSize: 53127110,
+    wasmFileSize: 53156691,
     streamingAssetsUrl: "StreamingAssets",
     downloadProgress: {},
     onProgress,
