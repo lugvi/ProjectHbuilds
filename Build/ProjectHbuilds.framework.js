@@ -5425,6 +5425,17 @@ async function createWasm() {
   		Module.WebPlayer.PlayerIsInitialized();
   	}
 
+  function _ProjectH_DownloadText(fileName, text) {
+      var link = document.createElement('a');
+      var url = URL.createObjectURL(new Blob([UTF8ToString(text)], { type: 'text/plain' }));
+      link.href = url;
+      link.download = UTF8ToString(fileName);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
   var ___assert_fail = (condition, filename, line, func) =>
       abort(`Assertion failed: ${UTF8ToString(condition)}, at: ` + [filename ? UTF8ToString(filename) : 'unknown filename', line, func ? UTF8ToString(func) : 'unknown function']);
 
@@ -17485,6 +17496,8 @@ var wasmImports = {
   JS_WebGPU_Setup: _JS_WebGPU_Setup,
   /** @export */
   JS_WebPlayer_FinishInitialization: _JS_WebPlayer_FinishInitialization,
+  /** @export */
+  ProjectH_DownloadText: _ProjectH_DownloadText,
   /** @export */
   __assert_fail: ___assert_fail,
   /** @export */
